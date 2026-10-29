@@ -5,6 +5,7 @@ import { defineConfig } from "astro/config";
 import emdash from "emdash/astro";
 import tailwindcss from "@tailwindcss/vite";
 import { syntaxHighlighterPlugin } from "./src/emdash-syntax-highlighter-plugin";
+import { cacheCloudflare } from "@astrojs/cloudflare/cache";
 
 export default defineConfig({
   output: "server",
@@ -19,5 +20,8 @@ export default defineConfig({
       plugins: [syntaxHighlighterPlugin()],
     }),
   ],
+  cache: {
+    provider: cacheCloudflare(),
+  },
   devToolbar: { enabled: false },
 });
