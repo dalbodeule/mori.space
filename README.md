@@ -56,3 +56,9 @@ EmDash의 기본 인증 자체가 WebAuthn passkey입니다. seed 파일은 컬�
 5. 로그인 후 Account Settings에서 백업 passkey를 추가할 수 있습니다.
 
 `SITE_URL`은 현재 `wrangler.jsonc`에 `https://mori.space`로 설정되어 있습니다. WebAuthn은 등록한 도메인(origin)에 묶이므로 실제 운영 도메인과 이 값이 반드시 일치해야 합니다. Cloudflare Access adapter를 선택하면 Access가 인증을 담당하고 EmDash passkey는 production에서 함께 사용할 수 없습니다.
+
+## 운영 로그
+
+`wrangler.jsonc`에서는 요청마다 자동으로 생성되는 invocation 로그를 저장하지 않습니다. 애플리케이션 로그와 예외는 계속 수집하며, URL의 쿼리 문자열은 로그와 트레이스에서 가립니다. 요청 흐름을 조사할 수 있도록 트레이스는 요청의 5%를 수집합니다. 애플리케이션에서 별도의 요청 본문이나 응답 본문 로그는 출력하지 않습니다.
+
+로그 수집률은 100%로 유지합니다. Workers의 head sampling은 요청 단위로 적용되므로 이 비율을 낮추면 오류 로그도 누락될 수 있습니다. 전체 요청 수와 실패율은 Cloudflare Workers Metrics에서 확인하고, 개별 요청의 상세 내용이 필요할 때는 일시적으로 invocation 로그나 트레이스 수집률을 높인 뒤 다시 낮춥니다.
