@@ -3,15 +3,15 @@
 @theme {
   --font-sans: "Pretendard", "Apple SD Gothic Neo", ui-sans-serif, system-ui, sans-serif;
   --color-ink: #18201d;
-  --color-moss: #405c4e;
-  --color-paper: #f7f8f3;
+  --color-moss: #23624e;
+  --color-paper: #faf9f4;
   --color-line: #d8ded7;
 }
 
 @layer base {
   :root { color-scheme: light; }
   html { scroll-behavior: smooth; }
-  body { @apply bg-paper text-ink antialiased; background-image: linear-gradient(to bottom, rgba(216, 222, 215, .18) 1px, transparent 1px); background-size: 100% 8rem; }
+  body { @apply bg-paper text-ink antialiased; word-break: keep-all; overflow-wrap: anywhere; }
   a { @apply transition-colors duration-200; }
   ::selection { @apply bg-moss text-paper; }
 }
@@ -26,7 +26,7 @@
   .prose-mori a { @apply font-medium text-moss underline decoration-moss/40 underline-offset-4 hover:text-ink; }
   .prose-mori ul { @apply mb-6 list-disc space-y-2 pl-6; }
   .focus-ring { @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-moss focus-visible:ring-offset-4 focus-visible:ring-offset-paper; }
-  .button-primary { @apply inline-flex items-center justify-center rounded-full bg-ink px-5 py-3 text-sm font-bold text-paper hover:bg-moss focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-moss focus-visible:ring-offset-4 focus-visible:ring-offset-paper; }
-  .button-secondary { @apply inline-flex items-center justify-center rounded-full border border-line px-5 py-3 text-sm font-bold hover:border-ink hover:bg-white/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-moss focus-visible:ring-offset-4 focus-visible:ring-offset-paper; }
-  .section-rule { @apply flex items-end justify-between border-b border-ink/15 pb-4; }
+  .button-primary { @apply inline-flex items-center justify-center rounded-xl bg-moss px-5 py-3 text-sm font-bold text-paper hover:bg-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-moss focus-visible:ring-offset-4 focus-visible:ring-offset-paper; }
+  .button-secondary { @apply inline-flex items-center justify-center rounded-xl border border-line px-5 py-3 text-sm font-bold hover:border-ink hover:bg-white/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-moss focus-visible:ring-offset-4 focus-visible:ring-offset-paper; }
+  .section-rule { @apply flex items-end justify-between pb-1; }
 }

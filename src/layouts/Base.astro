@@ -22,17 +22,16 @@ const page = createPublicPageContext({ Astro, kind: "custom", pageType: type, ti
   </head>
   <body>
     <header class="sticky top-0 z-20 border-b border-line/80 bg-paper/85 backdrop-blur-xl">
-      <nav class="shell flex h-[4.5rem] items-center justify-between" aria-label="주 메뉴">
+      <nav class="shell flex min-h-18 flex-wrap gap-3 py-4 items-center justify-between" aria-label="주 메뉴">
         <a href="/" class="focus-ring flex items-center gap-3 text-[1.05rem] font-bold tracking-[-0.02em]"><img src="/favicon.png" width="32" height="32" alt="mori.space" class="rounded-[0.7rem]" />mori.space</a>
-        <div class="hidden items-center gap-7 text-sm font-medium text-ink/60 sm:flex">
-          {(menu?.items || []).map((item) => <a href={item.url} target={item.target} class="focus-ring hover:text-ink">{item.label}</a>)}
+        <div class="flex flex-wrap items-center gap-4 text-sm font-medium text-ink/80 lg:gap-7">
+          {(menu?.items?.filter(item => !["/posts", "/projects", "/about"].includes(item.url)) || []).map((item) => <a href={item.url} target={item.target} class="focus-ring hover:text-ink">{item.label}</a>)}
           <a href="/posts" class="focus-ring hover:text-ink">글</a>
           <a href="/projects" class="focus-ring hover:text-ink">작업물</a>
           <a href="/about" class="focus-ring hover:text-ink">소개</a>
           <a href="https://blog.mori.space" target="_blank" class="focus-ring hover:text-ink">블로그 ↗</a>
           <a href="/_emdash/admin" class="focus-ring rounded-full bg-ink px-4 py-2 text-paper hover:bg-moss">관리자</a>
         </div>
-        <a href="/posts" class="focus-ring text-sm font-bold text-moss sm:hidden">글 읽기&nbsp;↗</a>
       </nav>
     </header>
     <main><slot /></main>
